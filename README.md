@@ -79,6 +79,16 @@ It reports any dish name, description, URL, ingredient or step that differs betw
   - Low power mode can refuse the lock; the switch then turns itself back off.
 - At 960px and wider, recipe pages use two columns: the ingredients stay in view on the left while the steps scroll on the right. The `recipe-layout` class on the `<article>` turns this on.
 
+### After changing CSS, JavaScript or the icon
+
+Every link to a file in `assets/` ends in `?v=` plus a fingerprint of that file, for example `style.css?v=f5799e4678`. GitHub Pages lets browsers reuse files for 10 minutes, so without this, someone opening the page right after you publish can get the new HTML with the old stylesheet, and the layout breaks. After editing anything in `assets/`, run:
+
+```sh
+node scripts/version-assets.mjs --write
+```
+
+It updates the links in every page. GitHub Actions runs it without `--write` and fails if a link is out of date. New pages need no setup: any `href` or `src` that points into `assets/` is picked up.
+
 ## Preview locally
 
 Any static file server works. To preview at the same subpath GitHub Pages uses, serve the folder *above* the repository:
