@@ -47,6 +47,121 @@
     return li.textContent.replace(/\s+/g, " ").trim();
   }
 
+
+  /*
+   * "Keep screen on": a switch that asks the browser not to dim or lock the
+   * screen while the recipe is open (Screen Wake Lock API). It only appears where
+   * the API exists, so there is never a dead control. Browsers drop the lock when
+   * the tab is hidden; it is taken again when the cook comes back. The choice is
+   * kept for this tab only (sessionStorage), so a refresh keeps it but a new visit
+   * starts with the screen behaving normally.
+   */
+  var WAKE_KEY = "recipe-page-template:keep-screen-on";
+  var wakeReady = false;
+
+  function setupWakeLock() {
+    if (wakeReady) return;
+    wakeReady = true;
+    if (!("wakeLock" in navigator) || !window.isSecureContext) return;
+
+    var lock = null;
+    var wanted = false;
+
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "wake-toggle";
+    button.setAttribute("role", "switch");
+    button.setAttribute("aria-checked", "false");
+    button.setAttribute("aria-describedby", "wake-status");
+    var label = document.createElement("span");
+    label.textContent = "Keep screen on";
+    var knob = document.createElement("span");
+    knob.className = "wake-switch";
+    knob.setAttribute("aria-hidden", "true");
+    button.appendChild(label);
+    button.appendChild(knob);
+
+    var status = document.createElement("p");
+    status.id = "wake-status";
+    status.className = "visually-hidden";
+    status.setAttribute("aria-live", "polite");
+
+    function remember(on) {
+      try {
+        if (on) window.sessionStorage.setItem(WAKE_KEY, "1");
+        else window.sessionStorage.removeItem(WAKE_KEY);
+      } catch (e) { /* ignore */ }
+    }
+
+    function paint() {
+      button.setAttribute("aria-checked", lock ? "true" : "false");
+    }
+
+    function acquire() {
+      return navigator.wakeLock.request("screen").then(function (sentinel) {
+        if (!wanted) { // Switched off again while the request was pending.
+          sentinel.release().catch(function () {});
+          return false;
+        }
+        lock = sentinel;
+        sentinel.addEventListener("release", function () {
+          if (lock === sentinel) lock = null;
+          paint();
+        });
+        paint();
+        return true;
+      }, function () {
+        lock = null;
+        paint();
+        return false;
+      });
+    }
+
+    button.addEventListener("click", function () {
+      // Follow what the switch shows: if the system dropped the lock, a tap turns it back on.
+      if (button.getAttribute("aria-checked") === "true") {
+        wanted = false;
+        remember(false);
+        var current = lock;
+        lock = null;
+        paint();
+        if (current) current.release().catch(function () {});
+        status.textContent = "The screen can turn off again.";
+        return;
+      }
+      wanted = true;
+      remember(true);
+      button.setAttribute("aria-checked", "true"); // Respond at once; corrected below if refused.
+      acquire().then(function (ok) {
+        if (!wanted) return;
+        if (ok) {
+          status.textContent = "The screen will stay on while this page is open.";
+        } else {
+          wanted = false;
+          remember(false);
+          status.textContent = "This browser would not keep the screen on. Low power mode can block it.";
+        }
+      });
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (wanted && !lock && document.visibilityState === "visible") acquire();
+    });
+
+    document.body.appendChild(button);
+    document.body.appendChild(status);
+    document.documentElement.classList.add("has-wake-toggle");
+
+    var restore = false;
+    try { restore = window.sessionStorage.getItem(WAKE_KEY) === "1"; } catch (e) { /* ignore */ }
+    if (restore) {
+      wanted = true;
+      acquire().then(function (ok) {
+        if (!ok) { wanted = false; remember(false); }
+      });
+    }
+  }
+
   function enhance(root) {
     if (!root || root.getAttribute("data-enhanced") === "true") return;
     var key = root.getAttribute("data-checklist") || window.location.pathname;
@@ -162,6 +277,7 @@
 
     root.setAttribute("data-enhanced", "true");
     render();
+    setupWakeLock();
   }
 
   window.RecipeChecklist = { enhance: enhance, clear: clearStore };

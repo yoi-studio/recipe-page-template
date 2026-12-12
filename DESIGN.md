@@ -40,3 +40,10 @@ dark-mode block); this file says why they are what they are.
    circle) sit where the tick circles go. Why: the page has to read the same before and after JavaScript.
 4. A ticked item is struck through in `--ink-2` and stays above 4.5:1 contrast. Why: you might need to re-read it.
 5. Never change font weight on state changes. Why: it reflows the line.
+6. Controls added by JavaScript float or sit below the content; they never push the recipe down. Why: the first screen
+   must read the same before and after the script runs. The "Keep screen on" switch is fixed to the bottom corner and
+   the page gets extra bottom padding so it never covers the last line.
+7. "Keep screen on" is a switch, not a moss button: off is a raised pill, on is an ink pill, like a ticked item. Why: it
+   is a setting, not the page's main action, and moss stays on the primary action.
+8. On wide screens the ingredients column is sticky and the steps scroll beside it. Why: on a laptop, the cook looks up
+   an amount while reading a step without scrolling back.
