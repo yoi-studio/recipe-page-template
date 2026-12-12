@@ -1,7 +1,7 @@
 # recipe-page-template
 
-**Live example: [Miso Butter Mushrooms](https://yoi-studio.github.io/recipe-page-template/recipes/miso-butter-mushrooms/)**
-`https://yoi-studio.github.io/recipe-page-template/recipes/miso-butter-mushrooms/`
+**Live example: [Garlic Butter Mushrooms](https://yoi-studio.github.io/recipe-page-template/recipes/garlic-butter-mushrooms/)**
+`https://yoi-studio.github.io/recipe-page-template/recipes/garlic-butter-mushrooms/`
 
 Project homepage: <https://yoi-studio.github.io/recipe-page-template/>
 
@@ -23,7 +23,7 @@ A recipe page that doubles as a phone-friendly cooking checklist. It's plain HTM
 
 ```
 index.html                              Homepage: link to the example + "paste your own" form
-recipes/miso-butter-mushrooms/index.html The example recipe (all content is in this one file)
+recipes/garlic-butter-mushrooms/index.html The example recipe (all content is in this one file)
 checklist/index.html                    Personal checklist built from pasted text (stays in the browser)
 assets/style.css                        All styles (light and dark)
 assets/checklist.js                     Tap-to-check, saving and reset for any recipe page
@@ -38,7 +38,7 @@ Every link and asset path is relative, so the site works at a project subpath (`
 
 ## Change the recipe
 
-Each recipe lives in one file: `recipes/<slug>/index.html`. The folder name is the URL. To add a recipe, copy `recipes/miso-butter-mushrooms/` to a new folder such as `recipes/lemon-rice/`. Then edit the copy and add a link to it in `index.html`.
+Each recipe lives in one file: `recipes/<slug>/index.html`. The folder name is the URL. To add a recipe, copy `recipes/garlic-butter-mushrooms/` to a new folder such as `recipes/lemon-rice/`. Then edit the copy and add a link to it in `index.html`.
 
 The visible recipe is in `<body>`. Write ingredients as `<li>` items in the list marked `data-list="ingredients"` and steps as `<li>` items in the list marked `data-list="steps"`. Use one item per ingredient or step, and the checklist picks them up automatically.
 
@@ -53,7 +53,7 @@ Some values are written more than once so that link previews and recipe-saving a
 | **Page URL** | `<link rel="canonical">`; `<meta property="og:url">`; JSON-LD `"url"` | identical, absolute, ending `/recipes/<slug>/` |
 | **Ingredients** | `<li>` items in `data-list="ingredients"`; JSON-LD `"recipeIngredient"` | same text, same order |
 | **Steps** | `<li>` items in `data-list="steps"`; JSON-LD `"recipeInstructions"` (each `"text"`) | same text, same order |
-| **Servings and times** | `<dl class="recipe-facts">`; JSON-LD `"recipeYield"`, `"prepTime"`, `"cookTime"`, `"totalTime"` (ISO 8601, e.g. `PT25M`) | same meaning |
+| **Servings and times** | `<dl class="recipe-facts">`; JSON-LD `"recipeYield"`, `"prepTime"`, `"cookTime"`, `"totalTime"` (ISO 8601, e.g. `PT20M`) | same meaning |
 | **Author** | JSON-LD `"author"` | — |
 
 The page's short summary (`<p class="recipe-summary">`) can be different from the share description.
@@ -83,7 +83,7 @@ cd ..                          # the folder that contains recipe-page-template/
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/recipe-page-template/recipes/miso-butter-mushrooms/>.
+Then open <http://localhost:8000/recipe-page-template/recipes/garlic-butter-mushrooms/>.
 
 For a quick look at the root instead, run `python3 -m http.server 8000` inside the repository and open <http://localhost:8000/>. Opening the files directly (`file://`) also works, but some browsers keep `localStorage` separately for local files.
 
@@ -93,7 +93,7 @@ For a quick look at the root instead, run `python3 -m http.server 8000` inside t
 2. In the repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, pick **`main`** and **`/ (root)`**, then click **Save**.
 3. After a minute or two, the site is live at `https://<owner>.github.io/<repo>/`. For this repository, that's:
    - Homepage: <https://yoi-studio.github.io/recipe-page-template/>
-   - Recipe: <https://yoi-studio.github.io/recipe-page-template/recipes/miso-butter-mushrooms/>
+   - Recipe: <https://yoi-studio.github.io/recipe-page-template/recipes/garlic-butter-mushrooms/>
 4. If your owner or repository name differs, replace `yoi-studio.github.io/recipe-page-template` in each recipe's canonical, `og:url` and JSON-LD `url` (see the table above).
 
 ## License
