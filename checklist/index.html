@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My checklist · Recipe Page Template</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A personal cooking checklist made from a pasted recipe. It is stored only in this browser.">
+  <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17140f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/checklist.js" defer></script>
+  <script src="../assets/personal.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <a class="site-link" href="../">← Recipe Page Template</a>
+
+    <article class="recipe" id="personal" data-checklist="personal">
+      <header class="recipe-head">
+        <h1 class="recipe-title">My checklist</h1>
+        <p class="recipe-summary">From the recipe you pasted. It lives only in this browser.</p>
+      </header>
+
+      <p class="notice" id="personal-empty" hidden>
+        There is no pasted recipe in this browser yet.
+        <a href="../#own-title">Paste one on the homepage</a>.
+      </p>
+      <noscript>
+        <p class="notice">Personal checklists need JavaScript. The <a href="../recipes/garlic-butter-mushrooms/">example recipe</a> works without it.</p>
+      </noscript>
+
+      <div id="personal-body" hidden>
+        <section aria-labelledby="ingredients-title">
+          <h2 class="section-title" id="ingredients-title">Ingredients</h2>
+          <ul class="checklist ingredients" data-list="ingredients"></ul>
+        </section>
+        <section aria-labelledby="steps-title">
+          <h2 class="section-title" id="steps-title">Steps</h2>
+          <ol class="checklist steps" data-list="steps"></ol>
+        </section>
+        <div data-checklist-tools></div>
+        <p><a class="button secondary" href="../#own-title" id="personal-edit">Edit pasted recipe</a></p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
