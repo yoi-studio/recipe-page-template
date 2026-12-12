@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Recipe Page Template</title>
+  <meta name="description" content="A recipe page that doubles as a phone-friendly cooking checklist. Try the Miso Butter Mushrooms example or paste your own recipe.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Recipe Page Template">
+  <meta property="og:description" content="A recipe page that doubles as a phone-friendly cooking checklist. Try the Miso Butter Mushrooms example or paste your own recipe.">
+  <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17140f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/personal.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <h1 class="home-title">Recipes you can cook from your phone</h1>
+    <p class="lede">Each recipe here is also a checklist: tap ingredients and steps as you go, and your place is kept if the page reloads.</p>
+
+    <a class="feature-card" href="recipes/miso-butter-mushrooms/">
+      <span class="kicker">Example recipe · Serves 2 · 25 min</span>
+      <span class="card-title">Miso Butter Mushrooms&nbsp;→</span>
+      <span>Golden pan-seared mushrooms tossed in garlicky miso butter.</span>
+    </a>
+
+    <hr class="divider">
+
+    <section aria-labelledby="own-title">
+      <h2 class="section-title" id="own-title">Make a checklist from your own recipe</h2>
+      <p>Paste a recipe from anywhere. It stays in this browser and is never uploaded.</p>
+
+      <noscript>
+        <p class="notice">This part needs JavaScript. The example recipe above works without it.</p>
+      </noscript>
+
+      <form id="paste-form" data-target="checklist/" novalidate>
+        <div class="field">
+          <label for="paste-ingredients">Ingredients</label>
+          <span class="hint" id="ingredients-hint">One ingredient per line.</span>
+          <textarea id="paste-ingredients" aria-describedby="ingredients-hint" autocomplete="off" spellcheck="false" placeholder="2 eggs&#10;1 cup flour&#10;Pinch of salt"></textarea>
+        </div>
+        <div class="field">
+          <label for="paste-steps">Steps</label>
+          <span class="hint" id="steps-hint">One step per line. Leading numbers like “1.” are removed.</span>
+          <textarea id="paste-steps" aria-describedby="steps-hint" autocomplete="off" placeholder="Whisk the eggs.&#10;Fold in the flour and salt.&#10;Cook in a hot pan."></textarea>
+        </div>
+        <p class="form-error" id="paste-error" role="alert"></p>
+        <!-- Disabled until JavaScript runs, so a no-JS submit can never send the recipe to the server. -->
+        <button class="button" type="submit" disabled>Start my checklist</button>
+      </form>
+    </section>
+
+    <footer class="site-foot">
+      <p>Built from <a href="https://github.com/yoi-studio/recipe-page-template">recipe-page-template</a>. Use it to publish your own recipes.</p>
+    </footer>
+  </main>
+</body>
+</html>

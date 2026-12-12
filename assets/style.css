@@ -1,0 +1,300 @@
+/* recipe-page-template styles. System fonts only, so text paints on first render. */
+
+:root {
+  --paper: #fbf7f0;
+  --ink: #1f1a14;
+  --ink-soft: #4a4036;
+  --line: #e4dacb;
+  --accent: #9a3d12;
+  --accent-ink: #ffffff;
+  --check: #2f6b3a;
+  --done-ink: #4f473e;
+  --card: #ffffff;
+  --focus: #1d5fd1;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17140f;
+    --ink: #f4eee4;
+    --ink-soft: #cfc4b4;
+    --line: #3a3229;
+    --accent: #f0a46c;
+    --accent-ink: #1a120b;
+    --check: #7fcf8c;
+    --done-ink: #bfb4a5;
+    --card: #211c16;
+    --focus: #8ab4ff;
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+a { color: var(--accent); text-underline-offset: 0.15em; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+}
+
+.site-link {
+  display: inline-block;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  padding: 0.5rem 0;
+  min-height: 44px;
+}
+
+/* ---------- Recipe header: kept short so ingredients start above the fold ---------- */
+
+.recipe-head { margin: 0.25rem 0 1rem; }
+
+.recipe-title {
+  font-family: var(--serif);
+  font-size: clamp(2.25rem, 10vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+}
+
+.recipe-summary {
+  margin: 0 0 0.75rem;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+}
+
+.recipe-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0.6rem 0;
+  border-block: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.recipe-facts div { display: flex; gap: 0.35rem; }
+.recipe-facts dt { color: var(--ink-soft); }
+.recipe-facts dd { margin: 0; font-weight: 600; }
+
+/* ---------- Sections ---------- */
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  margin: 1.25rem 0 0.25rem;
+}
+
+/* ---------- Checklist lists ----------
+   Space for the tick box is reserved in CSS whether or not JavaScript runs,
+   so adding the checkboxes never moves the text. */
+
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.checklist > li {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  padding: 0.7rem 0 0.7rem 2.75rem;
+  min-height: 3.25rem;
+}
+
+/* No-JS markers: a bullet for ingredients, the step number for steps. */
+.checklist > li::before {
+  position: absolute;
+  left: 0.35rem;
+  top: 0.7rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+.ingredients > li::before { content: "•"; left: 0.75rem; }
+.steps { counter-reset: step; }
+.steps > li { counter-increment: step; }
+.steps > li::before {
+  content: counter(step);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  top: 0.65rem;
+}
+
+/* Enhanced (JS) items: the whole row is the tap target. */
+.checklist.is-enhanced > li { padding: 0; }
+.checklist.is-enhanced > li::before { content: none; }
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 0.25rem 0.7rem 0.15rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.check-row input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border: 2px solid var(--ink-soft);
+  border-radius: 0.4rem;
+  background: var(--card);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+}
+.check-row input::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.95rem;
+  border: solid var(--accent-ink);
+  border-width: 0 3px 3px 0;
+  transform: translateY(-0.1rem) rotate(45deg) scale(0);
+}
+.check-row input:checked { background: var(--check); border-color: var(--check); }
+.check-row input:checked::after { transform: translateY(-0.1rem) rotate(45deg) scale(1); border-color: var(--paper); }
+
+.check-num {
+  flex: none;
+  min-width: 1.1rem;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.check-text { flex: 1; }
+
+/* Checked: struck through, but still high-contrast and readable. */
+.check-row input:checked ~ .check-text {
+  color: var(--done-ink);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, var(--check) 55%, transparent);
+}
+.check-row input:checked ~ .check-num { color: var(--done-ink); }
+
+/* ---------- Checklist toolbar (added by JS) ---------- */
+
+.checklist-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.checklist-progress { margin: 0; font-size: 0.9375rem; color: var(--ink-soft); }
+
+/* ---------- Buttons & forms ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button.secondary { background: transparent; color: var(--accent); }
+
+.field { margin: 1rem 0; }
+.field label { display: block; font-weight: 650; margin-bottom: 0.15rem; }
+.field .hint { display: block; font-size: 0.9375rem; color: var(--ink-soft); margin-bottom: 0.4rem; }
+.field textarea {
+  width: 100%;
+  min-height: 9rem;
+  padding: 0.75rem;
+  border-radius: 0.6rem;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16px+ stops iOS zooming on focus */
+  line-height: 1.45;
+  resize: vertical;
+}
+.form-error { color: var(--accent); font-weight: 600; min-height: 1.5em; margin: 0.25rem 0; }
+
+/* ---------- Homepage ---------- */
+
+.home-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.1;
+  margin: 0.5rem 0 0.5rem;
+}
+.lede { color: var(--ink-soft); margin: 0 0 1.25rem; }
+
+.feature-card {
+  display: block;
+  padding: 1.1rem 1.15rem;
+  border-radius: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.feature-card .kicker { font-size: 0.875rem; color: var(--ink-soft); }
+.feature-card .card-title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  line-height: 1.15;
+  margin: 0.15rem 0 0.35rem;
+  color: var(--accent);
+}
+
+.divider { border: 0; border-top: 1px solid var(--line); margin: 2rem 0 0.5rem; }
+
+.notice {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px dashed var(--line);
+  color: var(--ink-soft);
+}
+
+.site-foot { margin-top: 2.5rem; font-size: 0.875rem; color: var(--ink-soft); }
+
+[hidden] { display: none !important; }
+
+@media print {
+  .checklist-tools, .site-link, .site-foot { display: none; }
+}
+
+.button:disabled { opacity: 0.45; cursor: default; }
