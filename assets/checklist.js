@@ -15,6 +15,9 @@
 (function () {
   "use strict";
 
+  // iOS Safari only shows :active press states when a touch listener exists.
+  document.addEventListener("touchstart", function () {}, { passive: true });
+
   var PREFIX = "recipe-checklist:";
 
   function readStore(key) {
@@ -50,6 +53,7 @@
     var lists = root.querySelectorAll("[data-list]");
     var saved = readStore(key);
     var boxes = [];
+    var counters = [];
     var uid = 0;
 
     Array.prototype.forEach.call(lists, function (list) {
@@ -91,6 +95,17 @@
       });
 
       list.classList.add("is-enhanced");
+
+      // A small "2/10" beside the section heading, so each list shows its own progress.
+      var section = list.closest("section");
+      var heading = section && section.querySelector(".section-title");
+      if (heading) {
+        var count = document.createElement("span");
+        count.className = "section-count";
+        count.setAttribute("aria-hidden", "true"); // The live summary below speaks for screen readers.
+        heading.appendChild(count);
+        counters.push({ list: list, el: count });
+      }
     });
 
     if (!boxes.length) return;
@@ -125,6 +140,11 @@
         ? "All " + count + " done. Enjoy!"
         : count + " of " + boxes.length + " checked";
       reset.disabled = count === 0;
+      counters.forEach(function (c) {
+        var all = c.list.querySelectorAll("input[type=checkbox]");
+        var on = c.list.querySelectorAll("input[type=checkbox]:checked");
+        c.el.textContent = on.length + "/" + all.length;
+      });
     }
 
     root.addEventListener("change", function (event) {

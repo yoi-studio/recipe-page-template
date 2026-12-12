@@ -40,7 +40,7 @@ Every link and asset path is relative, so the site works at a project subpath (`
 
 Each recipe lives in one file: `recipes/<slug>/index.html`. The folder name is the URL. To add a recipe, copy `recipes/garlic-butter-mushrooms/` to a new folder such as `recipes/lemon-rice/`. Then edit the copy and add a link to it in `index.html`.
 
-The visible recipe is in `<body>`. Write ingredients as `<li>` items in the list marked `data-list="ingredients"` and steps as `<li>` items in the list marked `data-list="steps"`. Use one item per ingredient or step, and the checklist picks them up automatically.
+The visible recipe is in `<body>`. Write ingredients as `<li>` items in the list marked `data-list="ingredients"` and steps as `<li>` items in the list marked `data-list="steps"`. Use one item per ingredient or step, and the checklist picks them up automatically. To make an amount easy to spot, wrap it in `<b>`: `<li><b>2 tbsp</b> olive oil</li>`. The JSON-LD copy stays plain text (`"2 tbsp olive oil"`); the check ignores tags.
 
 ### Values that repeat (change them in every place)
 

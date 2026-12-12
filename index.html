@@ -8,28 +8,30 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Recipe Page Template">
   <meta property="og:description" content="A recipe page that doubles as a phone-friendly cooking checklist. Try the Garlic Butter Mushrooms example or paste your own recipe.">
-  <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#17140f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/personal.js" defer></script>
 </head>
 <body>
   <main class="page">
-    <h1 class="home-title">Recipes you can cook from your phone</h1>
-    <p class="lede">Each recipe here is also a checklist: tap ingredients and steps as you go, and your place is kept if the page reloads.</p>
+    <header class="home-head">
+      <p class="eyebrow">Recipe Page Template</p>
+      <h1 class="home-title">Recipes that work as a checklist</h1>
+      <p class="lede">Tap each ingredient and step as you cook. Your place is saved on your phone, even if the page reloads.</p>
+    </header>
 
     <a class="feature-card" href="recipes/garlic-butter-mushrooms/">
-      <span class="kicker">Example recipe · Serves 2 · 20 min</span>
-      <span class="card-title">Garlic Butter Mushrooms&nbsp;→</span>
-      <span>Browned mushrooms finished in garlic butter, lemon and parsley.</span>
+      <span class="kicker">Example recipe</span>
+      <span class="card-title">Garlic Butter Mushrooms</span>
+      <span class="card-summary">Browned mushrooms finished in garlic butter, lemon and parsley.</span>
+      <span class="card-foot"><span>Serves 2 · 20 min</span><span class="card-go">Open recipe&nbsp;→</span></span>
     </a>
 
-    <hr class="divider">
-
-    <section aria-labelledby="own-title">
-      <h2 class="section-title" id="own-title">Make a checklist from your own recipe</h2>
-      <p>Paste a recipe from anywhere. It stays in this browser and is never uploaded.</p>
+    <section class="home-section" aria-labelledby="own-title">
+      <h2 class="section-title" id="own-title">Or use your own recipe</h2>
+      <p>Paste the ingredients and steps from any recipe. They stay in this browser: nothing is uploaded or added to the link.</p>
 
       <noscript>
         <p class="notice">This part needs JavaScript. The example recipe above works without it.</p>
@@ -38,12 +40,12 @@
       <form id="paste-form" data-target="checklist/" novalidate>
         <div class="field">
           <label for="paste-ingredients">Ingredients</label>
-          <span class="hint" id="ingredients-hint">One ingredient per line.</span>
+          <span class="hint" id="ingredients-hint">One per line.</span>
           <textarea id="paste-ingredients" aria-describedby="ingredients-hint" autocomplete="off" spellcheck="false" placeholder="2 eggs&#10;1 cup flour&#10;Pinch of salt"></textarea>
         </div>
         <div class="field">
           <label for="paste-steps">Steps</label>
-          <span class="hint" id="steps-hint">One step per line. Leading numbers like “1.” are removed.</span>
+          <span class="hint" id="steps-hint">One per line. Numbers like “1.” are fine.</span>
           <textarea id="paste-steps" aria-describedby="steps-hint" autocomplete="off" placeholder="Whisk the eggs.&#10;Fold in the flour and salt.&#10;Cook in a hot pan."></textarea>
         </div>
         <p class="form-error" id="paste-error" role="alert"></p>
@@ -53,7 +55,7 @@
     </section>
 
     <footer class="site-foot">
-      <p>Built from <a href="https://github.com/yoi-studio/recipe-page-template">recipe-page-template</a>. Use it to publish your own recipes.</p>
+      <p>Want pages like this for your own recipes? <a href="https://github.com/yoi-studio/recipe-page-template">Get the free template on GitHub</a>. Its README shows how to add and publish recipes.</p>
     </footer>
   </main>
 </body>
