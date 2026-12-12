@@ -218,6 +218,7 @@
         var count = document.createElement("span");
         count.className = "section-count";
         count.setAttribute("aria-hidden", "true"); // The live summary below speaks for screen readers.
+        heading.appendChild(document.createTextNode(" ")); // Keeps "Ingredients 3/10" readable even if the CSS fails to load.
         heading.appendChild(count);
         counters.push({ list: list, el: count });
       }

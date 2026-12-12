@@ -16,3 +16,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-recipes.mjs
+      - run: node scripts/version-assets.mjs
