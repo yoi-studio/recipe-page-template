@@ -7,7 +7,7 @@ Project homepage: <https://yoi-studio.github.io/recipe-page-template/>
 
 A recipe page that doubles as a phone-friendly cooking checklist. It's plain HTML, CSS and JavaScript, with no build step, and GitHub Pages publishes it from the repository root.
 
-- **For the cook:** open the link and tap ingredients and steps as you go. Ticks are saved on your device, so a refresh or a locked phone doesn't lose your place. **Reset checklist** clears them.
+- **For the cook:** open the link and tap ingredients and steps as you go. Ticks are saved on your device, so a refresh or a locked phone doesn't lose your place. **Reset checklist** clears them. **Keep screen on** stops the phone dimming or locking while you cook. On a computer, the ingredients stay in view on the left while you scroll the steps.
 - **Paste your own recipe:** on the homepage, paste ingredients and steps (one per line) and tap **Start my checklist**. The pasted text is kept in your browser's `localStorage`. It's never uploaded and never put in the URL, and it can't change the published example.
 - **For readers and recipe-saving apps:** the dish name, ingredients, steps, page title and share description are all in the HTML itself, with no JavaScript needed. A schema.org `Recipe` JSON-LD block gives apps a structured copy.
 - **No photo needed:** the layout relies on type. It uses system fonts, so text shows on first paint, and on a phone the dish name and first ingredients are visible as soon as the page opens.
@@ -40,7 +40,7 @@ Every link and asset path is relative, so the site works at a project subpath (`
 
 Each recipe lives in one file: `recipes/<slug>/index.html`. The folder name is the URL. To add a recipe, copy `recipes/garlic-butter-mushrooms/` to a new folder such as `recipes/lemon-rice/`. Then edit the copy and add a link to it in `index.html`.
 
-The visible recipe is in `<body>`. Write ingredients as `<li>` items in the list marked `data-list="ingredients"` and steps as `<li>` items in the list marked `data-list="steps"`. Use one item per ingredient or step, and the checklist picks them up automatically.
+The visible recipe is in `<body>`. Write ingredients as `<li>` items in the list marked `data-list="ingredients"` and steps as `<li>` items in the list marked `data-list="steps"`. Use one item per ingredient or step, and the checklist picks them up automatically. To make an amount easy to spot, wrap it in `<b>`: `<li><b>2 tbsp</b> olive oil</li>`. The JSON-LD copy stays plain text (`"2 tbsp olive oil"`); the check ignores tags.
 
 ### Values that repeat (change them in every place)
 
@@ -73,6 +73,11 @@ It reports any dish name, description, URL, ingredient or step that differs betw
 - Ticks are saved per page, under the key `recipe-checklist:<page path>` in `localStorage`. Copied recipes keep separate ticks without any extra setup.
 - Each item is remembered by its text, so if you reword one ingredient, only that item loses its tick.
 - Without JavaScript the page is a normal recipe with bullets and numbered steps.
+- **Keep screen on** uses the browser's [Screen Wake Lock API](https://developer.mozilla.org/docs/Web/API/Screen_Wake_Lock_API) (iOS Safari 16.4+, Chrome, Edge, Firefox 126+). The switch only appears where the API is available, and it needs HTTPS (GitHub Pages and `localhost` both qualify).
+  - The browser releases the lock when you switch tabs or apps. The page takes it again when you come back.
+  - The choice lasts for the tab (`sessionStorage`), so a refresh keeps it but a new visit starts with it off.
+  - Low power mode can refuse the lock; the switch then turns itself back off.
+- At 960px and wider, recipe pages use two columns: the ingredients stay in view on the left while the steps scroll on the right. The `recipe-layout` class on the `<article>` turns this on.
 
 ## Preview locally
 
